@@ -1,0 +1,6 @@
+@Taskr.API_HostAddress = http://localhost:5245
+
+GET {{Taskr.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

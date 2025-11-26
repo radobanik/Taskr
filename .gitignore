@@ -1,0 +1,42 @@
+# Build folders
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio/Rider
+.vs/
+.idea/
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+packages/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Environment settings
+*.env
+
+# SQLite files
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Others
+Thumbs.db
+*.DS_Store

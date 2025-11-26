@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taskr.Domain", "Taskr.Domain\Taskr.Domain.csproj", "{609AB24B-8900-426F-97CB-8416C0452979}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taskr.Application", "Taskr.Application\Taskr.Application.csproj", "{C09C472B-85BC-4344-A84F-9C14BBD4249B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taskr.API", "Taskr.API\Taskr.API.csproj", "{461507BA-51BB-4779-B793-C2EAAC479D5E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taskr.Infrastructure", "Taskr.Infrastructure\Taskr.Infrastructure.csproj", "{BFDD6C24-8357-4407-9694-50077F73AA80}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{609AB24B-8900-426F-97CB-8416C0452979}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{609AB24B-8900-426F-97CB-8416C0452979}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{609AB24B-8900-426F-97CB-8416C0452979}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{609AB24B-8900-426F-97CB-8416C0452979}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C09C472B-85BC-4344-A84F-9C14BBD4249B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C09C472B-85BC-4344-A84F-9C14BBD4249B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C09C472B-85BC-4344-A84F-9C14BBD4249B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C09C472B-85BC-4344-A84F-9C14BBD4249B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{461507BA-51BB-4779-B793-C2EAAC479D5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{461507BA-51BB-4779-B793-C2EAAC479D5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{461507BA-51BB-4779-B793-C2EAAC479D5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{461507BA-51BB-4779-B793-C2EAAC479D5E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BFDD6C24-8357-4407-9694-50077F73AA80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BFDD6C24-8357-4407-9694-50077F73AA80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BFDD6C24-8357-4407-9694-50077F73AA80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BFDD6C24-8357-4407-9694-50077F73AA80}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
