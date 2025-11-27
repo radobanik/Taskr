@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Logging;
 using Taskr.Domain.Entities;
 using Taskr.Domain.Interfaces;
@@ -8,12 +9,14 @@ namespace Taskr.Infrastructure.Repositories;
 
 public class UnitOfWork : IUnitOfWork
 {
+    private IDbContextTransaction? _transaction;
+
     private readonly ILogger<UnitOfWork> _logger;
     private readonly TaskManagerDbContext _context;
     private readonly ICurrentUserService _currentUserService;
 
     public UnitOfWork(
-        ILogger<UnitOfWork> logger, 
+        ILogger<UnitOfWork> logger,
         TaskManagerDbContext context,
         ICurrentUserService currentUserService)
     {
@@ -25,18 +28,49 @@ public class UnitOfWork : IUnitOfWork
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         var auditLogs = await CaptureAuditLogs();
-        
+
         UpdateTimestamps();
         var result = await _context.SaveChangesAsync(cancellationToken);
-        
+
         if (auditLogs.Any())
         {
             await SaveAuditLogs(auditLogs, cancellationToken);
         }
-        
+
         return result;
     }
     
+    public async Task BeginTransactionAsync()
+    {
+        _transaction = await _context.Database.BeginTransactionAsync();
+    }
+
+    public async Task CommitAsync()
+    {
+        try
+        {
+            await SaveChangesAsync();
+            await _transaction?.CommitAsync()!;
+        }
+        catch
+        {
+            await RollbackAsync();
+            throw;
+        }
+        finally
+        {
+            _transaction?.Dispose();
+            _transaction = null;
+        }
+    }
+
+    public async Task RollbackAsync()
+    {
+        await _transaction?.RollbackAsync()!;
+        _transaction?.Dispose();
+        _transaction = null;
+    }
+
     private void UpdateTimestamps()
     {
         var entries = _context.ChangeTracker.Entries()
@@ -57,7 +91,7 @@ public class UnitOfWork : IUnitOfWork
             }
         }
     }
-    
+
     private async Task<List<AuditLog>> CaptureAuditLogs()
     {
         var auditLogs = new List<AuditLog>();
@@ -66,10 +100,10 @@ public class UnitOfWork : IUnitOfWork
         var userName = _currentUserService.Email ?? "System";
 
         var entries = _context.ChangeTracker.Entries()
-            .Where(e => e.State == EntityState.Added || 
-                       e.State == EntityState.Modified || 
-                       e.State == EntityState.Deleted)
-            .Where(e => e.Entity.GetType() != typeof(AuditLog)) 
+            .Where(e => e.State == EntityState.Added ||
+                        e.State == EntityState.Modified ||
+                        e.State == EntityState.Deleted)
+            .Where(e => e.Entity.GetType() != typeof(AuditLog))
             .ToList();
 
         foreach (var entry in entries)
@@ -77,7 +111,7 @@ public class UnitOfWork : IUnitOfWork
             var entityName = entry.Entity.GetType().Name;
             var tableName = entry.Metadata.GetTableName();
             var action = entry.State.ToString();
-            
+
             var entityId = Guid.Empty;
             var idProperty = entry.Properties.FirstOrDefault(p => p.Metadata.Name == "Id");
             if (idProperty != null && idProperty.CurrentValue != null)
@@ -90,7 +124,7 @@ public class UnitOfWork : IUnitOfWork
                 foreach (var prop in entry.Properties.Where(p => p.Metadata.Name != "Id"))
                 {
                     var newValue = prop.CurrentValue?.ToString();
-                    
+
                     if (string.IsNullOrEmpty(newValue))
                         continue;
 
@@ -138,7 +172,7 @@ public class UnitOfWork : IUnitOfWork
                 foreach (var prop in entry.Properties.Where(p => p.Metadata.Name != "Id"))
                 {
                     var oldValue = prop.OriginalValue?.ToString();
-                    
+
                     if (string.IsNullOrEmpty(oldValue))
                         continue;
 
@@ -166,7 +200,7 @@ public class UnitOfWork : IUnitOfWork
 
         return auditLogs;
     }
-    
+
     private async Task SaveAuditLogs(List<AuditLog> auditLogs, CancellationToken cancellationToken)
     {
         try
@@ -179,12 +213,12 @@ public class UnitOfWork : IUnitOfWork
             _logger.LogError(ex, "Failed to save audit logs");
         }
     }
-    
+
     private static string? TruncateValue(string? value)
     {
         if (string.IsNullOrEmpty(value))
             return value;
-        
+
         return value.Length > 500 ? value.Substring(0, 497) + "..." : value;
     }
 }
